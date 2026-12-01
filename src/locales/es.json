@@ -56,5 +56,7 @@
   "consent.more": "Aviso de privacidad",
   "consent.accept": "Aceptar",
   "consent.decline": "Rechazar",
-  "consent.settings": "Ajustes de privacidad"
+  "consent.settings": "Ajustes de privacidad",
+  "langTip.message": "Puedes cambiar el idioma aquí",
+  "langTip.dismiss": "Cerrar aviso de idioma"
 }

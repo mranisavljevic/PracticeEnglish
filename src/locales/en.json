@@ -56,5 +56,7 @@
   "consent.more": "Privacy note",
   "consent.accept": "Accept",
   "consent.decline": "Decline",
-  "consent.settings": "Privacy settings"
+  "consent.settings": "Privacy settings",
+  "langTip.message": "You can change the language here",
+  "langTip.dismiss": "Dismiss language tip"
 }

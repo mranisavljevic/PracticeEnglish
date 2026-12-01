@@ -56,5 +56,7 @@
   "consent.more": "Note de confidentialité",
   "consent.accept": "Accepter",
   "consent.decline": "Refuser",
-  "consent.settings": "Paramètres de confidentialité"
+  "consent.settings": "Paramètres de confidentialité",
+  "langTip.message": "Vous pouvez changer la langue ici",
+  "langTip.dismiss": "Fermer l'astuce de langue"
 }
