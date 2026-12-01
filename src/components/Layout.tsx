@@ -4,6 +4,7 @@ import { ConsentBanner, PrivacySettingsButton } from '../analytics/ConsentBanner
 import { Credit } from './Credit'
 import { OfflineNotice } from './OfflineNotice'
 import { LanguageSwitcher } from './LanguageSwitcher'
+import { LanguageTooltip } from './LanguageTooltip'
 import { useLocale } from '../i18n/LocaleProvider'
 
 export function Layout() {
@@ -26,7 +27,10 @@ export function Layout() {
         <Link to="/" className="layout__brand">
           {t('app.name')}
         </Link>
-        <LanguageSwitcher />
+        <div className="lang-anchor">
+          <LanguageSwitcher />
+          {pathname === '/' && <LanguageTooltip />}
+        </div>
       </header>
       <OfflineNotice />
       <main className="layout__main">
