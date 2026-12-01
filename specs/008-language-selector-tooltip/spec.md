@@ -74,14 +74,14 @@ The tooltip message rotates through every supported language (English, Spanish, 
 ### Functional Requirements
 
 - **FR-001**: The main page MUST show a tooltip that visually points at the language selector and states that the site's language can be changed using it.
-- **FR-002**: The tooltip MUST be shown to visitors who have not previously dismissed it or used the language selector.
+- **FR-002**: The tooltip MUST be shown to visitors who have not previously dismissed it or used the language selector. A previously saved language choice counts as having used the selector.
 - **FR-003**: Learners MUST be able to dismiss the tooltip with a clear control, including via keyboard.
 - **FR-004**: The tooltip MUST disappear when the learner uses the language selector to change language.
 - **FR-005**: Once dismissed or acted on, the tooltip MUST NOT reappear on later visits on the same device/browser.
 - **FR-006**: The tooltip text MUST be provided in every supported interface language.
 - **FR-006a**: While visible, the tooltip MUST automatically rotate its message through all supported languages every 5 seconds, looping continuously, starting with the active interface language.
 - **FR-006b**: Rotating the message MUST NOT move or resize the tooltip, and MUST NOT change the interface language of the rest of the page.
-- **FR-006c**: Rotation MUST be gentle for assistive technologies and respect reduced-motion preferences.
+- **FR-006c**: Rotation MUST be gentle for assistive technologies (only the currently visible message is exposed, with no live-region announcements on each switch) and respect reduced-motion preferences.
 - **FR-007**: The tooltip MUST NOT block or overlap the language selector or other interactive controls, on desktop and mobile screen sizes.
 - **FR-008**: The tooltip MUST be exposed to assistive technologies and MUST NOT trap keyboard focus.
 - **FR-009**: The tooltip MUST appear only on the main page.
