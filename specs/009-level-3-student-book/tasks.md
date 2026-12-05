@@ -22,7 +22,7 @@ description: "Task list for Level 3 Student Book"
 
 **Purpose**: Confirm the inputs exist before changing anything.
 
-- [ ] T001 Verify `audio-source/level-3/sb/` contains contiguous `001.mp3`–`075.mp3` (75 files) and `docs/SOURCES.md` has 75 `level-3/sb` rows; record any discrepancy in `specs/009-level-3-student-book/research.md`
+- [ ] T001 Verify `audio-source/level-3/sb/` contains contiguous `001.mp3`–`075.mp3` (75 files) and `docs/SOURCES.md` has 75 `level-3/sb` rows; record any discrepancy in `specs/009-level-3-student-book/research.md`; also have the owner confirm `001.mp3` is a spoken title (the basis for omitting track 1)
 - [ ] T002 Run `npm run build:catalog` on the unmodified tree and save a copy of `src/content/catalog.json` to the scratchpad as the baseline for the "other books unchanged" comparison (T014)
 
 ---
@@ -66,7 +66,7 @@ No blocking prerequisites beyond Phase 1 (no new dependencies, schema or code pa
 ### Tests for User Story 2
 
 - [ ] T011 [US2] Update `tests/unit/coming-soon-catalog.test.ts`: remove `'level-3-student-book'` from `EXPECTED`, rename the test to "are exactly the four unreleased books"
-- [ ] T012 [P] [US2] Review `tests/component/coming-soon.test.tsx` (it renders a fixture catalogue): keep it passing, and update the Level 3 assertions only if they read the real `catalog.json`; plan item: Level 3 section shows only the workbook as a placeholder
+- [ ] T012 [P] [US2] Review `tests/component/coming-soon.test.tsx` (it renders a fixture catalogue): confirm it uses a fixture catalogue (not the real `catalog.json`) and passes unchanged; if it reads the real catalogue, update its Level 3 assertions so only the workbook is a placeholder
 - [ ] T013 [P] [US2] Review `tests/component/coming-soon-exclusion.test.tsx` and `tests/unit/catalog.test.ts` for assertions that count books or assume Level 3 is a placeholder; fix any that fail
 
 ### Verification for User Story 2

@@ -70,11 +70,11 @@ A learner using any other book sees no change, and the remaining "coming soon" t
 
 - **FR-001**: The site MUST offer the Level 3 Student Book as a live book with one unit per chapter (Units 1–14), built from the unit-to-first-track mapping above.
 - **FR-002**: Each unit MUST contain all existing tracks from its first track up to (but excluding) the next unit's first track.
-- **FR-003**: The final unit MUST contain only tracks within its stated start–end range; tracks beyond the end MUST NOT appear in any unit.
+- **FR-003**: The final unit MUST contain only tracks within its stated start–end range; tracks beyond the end MUST NOT appear in any unit. Currently no such files exist (the last file is 075); a unit test fails if one is added without being excluded (via `OMITTED`), so it can never silently appear.
 - **FR-004**: Tracks before unit 1's first track MUST NOT be exposed in any unit.
 - **FR-005**: Every exposed track MUST appear in exactly one unit.
 - **FR-006**: Level 3 Student Book tracks MUST be playable, resumable and scannable the same way as other live books.
-- **FR-007**: Units MUST be titled "Unit N: Title" using the titles in `docs/UNITS-DRAFT.md`, in both supported languages' existing treatment of unit titles.
+- **FR-007**: Units MUST be titled "Unit N: Title" using the titles in `docs/UNITS-DRAFT.md`, with the same treatment as Levels 2 and 4 (English unit titles shown in all supported languages).
 - **FR-008**: The Level 3 Student Book MUST no longer appear as a "coming soon" placeholder; the Level 3 Workbook placeholder MUST remain.
 - **FR-009**: Level 3 audio MUST be documented and attributed consistently with other books.
 - **FR-010**: Existing live books and learner progress MUST be unaffected.
