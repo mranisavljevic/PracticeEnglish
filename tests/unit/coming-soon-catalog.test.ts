@@ -7,13 +7,12 @@ const api = createCatalogApi(catalog)
 const EXPECTED = [
   'level-1-student-book',
   'level-1-workbook',
-  'level-3-student-book',
   'level-3-workbook',
   'level-4-workbook',
 ]
 
 describe('bundled coming-soon placeholders', () => {
-  it('are exactly the five unreleased books', () => {
+  it('are exactly the four unreleased books', () => {
     expect((catalog.comingSoon ?? []).map((b) => b.id).sort()).toEqual(EXPECTED)
   })
 
