@@ -10,6 +10,10 @@
       "title": "Level 2"
     },
     {
+      "id": "level-3",
+      "title": "Level 3"
+    },
+    {
       "id": "level-4",
       "title": "Level 4"
     }
@@ -85,6 +89,34 @@
       "type": "textbook",
       "title": "Sample Level 2 Textbook",
       "units": []
+    },
+    {
+      "id": "level-3-student-book",
+      "levelId": "level-3",
+      "type": "textbook",
+      "title": "English in Action 3: Student Book",
+      "titleTranslations": {
+        "es": "English in Action 3: Libro del estudiante"
+      },
+      "units": [
+        {
+          "id": "unit-1",
+          "number": "1",
+          "title": "The First Week",
+          "tracks": [
+            {
+              "id": "track-2",
+              "label": "2",
+              "file": "sample/track-2.mp3"
+            },
+            {
+              "id": "track-3",
+              "label": "3",
+              "file": "sample/track-1.mp3"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "level-4-student-book",

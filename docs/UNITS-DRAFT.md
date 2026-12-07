@@ -51,20 +51,20 @@ Assumptions to confirm:
 
 | Unit | Title | SB page | SB tracks (SB3) | WB tracks (WB3) |
 |---|---|---|---|---|
-| 1 | The First Week | 1 | | |
-| 2 | Life in the United States | 17 | | |
-| 3 | Working and Saving | 33 | | |
-| 4 | The States | 49 | | |
-| 5 | Technology | 65 | | |
-| 6 | A Healthy Lifestyle | 81 | | |
-| 7 | Around the World | 97 | | |
-| 8 | Moving | 113 | | |
-| 9 | Natural Disasters | 129 | | |
-| 10 | Wedding Plans | 145 | | |
-| 11 | At Work | 161 | | |
-| 12 | Working Parents | 177 | | |
-| 13 | Crime | 191 | | |
-| 14 | Careers | 207 | | |
+| 1 | The First Week | 1 | 2-5 |  |
+| 2 | Life in the United States | 17 | 6-10 |  |
+| 3 | Working and Saving | 33 | 11-13 |  |
+| 4 | The States | 49 | 14-21 |  |
+| 5 | Technology | 65 | 22-26 |  |
+| 6 | A Healthy Lifestyle | 81 | 27-32 |  |
+| 7 | Around the World | 97 | 33-36 |  |
+| 8 | Moving | 113 | 37-43 |  |
+| 9 | Natural Disasters | 129 | 44-48 |  |
+| 10 | Wedding Plans | 145 | 49-54 |  |
+| 11 | At Work | 161 | 55-58 |  |
+| 12 | Working Parents | 177 | 59-64 |  |
+| 13 | Crime | 191 | 65-69 |  |
+| 14 | Careers | 207 | 70-75 |  |
 
 ## Level 4
 
