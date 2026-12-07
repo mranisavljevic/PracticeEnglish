@@ -67,7 +67,7 @@ button:disabled, .button[aria-disabled='true'] { opacity: 0.5; cursor: not-allow
 
 /* Layout */
 .layout { min-height: 100vh; display: flex; flex-direction: column; }
-.layout__header { display: flex; align-items: center; justify-content: space-between; gap: var(--gap); padding: 0.5rem 1rem; border-bottom: 1px solid var(--border); }
+.layout__header { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--gap); padding: 0.5rem 1rem; border-bottom: 1px solid var(--border); }
 .layout__brand { font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; }
 .layout__main { flex: 1; width: 100%; max-width: 40rem; margin: 0 auto; padding: 1rem; }
 .layout__footer { padding: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; }
@@ -139,3 +139,14 @@ audio { display: none; }
 .consent__button, .consent__settings { min-height: 44px; min-width: 44px; padding: 0 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--fg); font: inherit; cursor: pointer; }
 .consent__button--primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 .consent__settings { margin-top: 0.5rem; }
+
+/* Language selector tooltip */
+.lang-tip { box-sizing: border-box; position: absolute; top: calc(100% + 0.5rem); right: 1rem; z-index: 20; display: grid; align-content: center; min-height: 44px; max-width: min(18rem, calc(100vw - 2rem)); width: max-content; padding: 0.5rem 3.5rem 0.5rem 0.75rem; border-radius: var(--radius); background: var(--fg); color: var(--bg); box-shadow: 0 2px 8px rgb(0 0 0 / 0.25); font-size: 0.875rem; }
+.lang-tip::before { content: ''; position: absolute; bottom: 100%; right: 1.25rem; border: 0.4rem solid transparent; border-bottom-color: var(--fg); }
+.lang-tip__msg { grid-area: 1 / 1; margin: 0; visibility: hidden; }
+.lang-tip__msg.is-active { visibility: visible; }
+.lang-tip__close { position: absolute; top: 50%; right: 0; transform: translateY(-50%); min-width: 44px; min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 1.25rem; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .lang-tip__msg { opacity: 0; transition: opacity 0.3s; }
+  .lang-tip__msg.is-active { opacity: 1; }
+}
