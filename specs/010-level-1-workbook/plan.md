@@ -34,10 +34,10 @@ Make the Level 1 Workbook live by filling the "WB tracks (WB1)" column for Level
 
 | Principle | Assessment |
 |---|---|
-| I. Mobile-First, Fast Access | Pass. Same home → book → unit → track path (3 taps); no UI change. |
+| I. Mobile-First, Fast Access | Pass. Same home → book → unit → track path (3 taps), then Play; no UI change. |
 | II. Multilingual by Default | Pass. No new interface strings. The book title gets the generated `titleTranslations.es`; unit titles stay English book titles, as in other live books. |
 | III. Resume | Pass. Ids (`level-1-workbook`, `unit-N`, `track-N`) follow the existing scheme, so resume and scan work. |
-| IV. Test-First | Pass. New catalogue unit test and mobile e2e come first and fail; `coming-soon-catalog.test.ts` is updated to the new placeholder set. |
+| IV. Test-First | Pass. The new catalogue unit test, the updated `coming-soon-catalog.test.ts` and the new mobile e2e are written first and seen failing. |
 | V. Simplicity | Pass. Reuses the generator and `UNITS-DRAFT.md`; no new code paths, dependencies or layers. |
 | Content constraints | Pass. Audio is already listed in `docs/SOURCES.md` with publisher URL and date; credit and data collection unchanged. |
 

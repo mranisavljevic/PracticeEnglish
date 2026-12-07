@@ -91,7 +91,7 @@ A learner using any other book sees no change, and the other "coming soon" tiles
 
 ### Measurable Outcomes
 
-- **SC-001**: A learner can go from the home page to playing any Level 1 Workbook unit's first track in 3 taps or fewer, not counting scrolling.
+- **SC-001**: A learner can go from the home page to the player for any Level 1 Workbook unit's first track in 3 taps or fewer, not counting scrolling, and then start it with one press of Play.
 - **SC-002**: All 55 tracks (2–56) appear in exactly one unit, and no other tracks appear.
 - **SC-003**: All 14 units (Welcome Unit and Units 1–13) appear, each with the number of tracks shown in the table.
 - **SC-004**: All other books and learner progress are unchanged after release.
