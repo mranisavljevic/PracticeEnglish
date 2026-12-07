@@ -43,11 +43,20 @@ describe('LanguageSwitcher', () => {
     expect(HTMLMediaElement.prototype.pause).not.toHaveBeenCalled()
   })
 
-  it('shows English titles with the translation as secondary text', async () => {
+  it('shows each book title once on Home, in English only', async () => {
     const user = userEvent.setup()
     renderApp('/')
     await user.selectOptions(screen.getByRole('combobox'), 'es')
     expect(screen.getByText('Book A Textbook')).toBeInTheDocument()
-    expect(screen.getByText('Libro A')).toBeInTheDocument()
+    expect(screen.queryByText('Libro A')).not.toBeInTheDocument()
+  })
+
+  it('shows no translated book title on the book page, but keeps unit translations', async () => {
+    const user = userEvent.setup()
+    renderApp('/b/book-a')
+    await user.selectOptions(screen.getByRole('combobox'), 'es')
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Book A Textbook')
+    expect(screen.queryByText('Libro A')).not.toBeInTheDocument()
+    expect(screen.getByText('Hola')).toBeInTheDocument()
   })
 })

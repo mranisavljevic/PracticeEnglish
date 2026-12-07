@@ -1,6 +1,9 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, afterEach } from 'vitest'
 import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { renderApp } from '../helpers/renderApp'
+
+afterEach(() => localStorage.clear())
 
 describe('Home', () => {
   it('groups books by level with title and type', () => {
@@ -9,8 +12,18 @@ describe('Home', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Level 2' })).toBeInTheDocument()
     const link = screen.getByRole('link', { name: /Book A Textbook/ })
     expect(link).toHaveAttribute('href', '/b/book-a')
-    expect(within(link).getByText('Textbook')).toBeInTheDocument()
+    expect(within(link).getByText('Student Book')).toBeInTheDocument()
     expect(within(screen.getByRole('link', { name: /Book B Workbook/ })).getByText('Workbook')).toBeInTheDocument()
+  })
+
+  it('translates the student book label', async () => {
+    const user = userEvent.setup()
+    renderApp('/')
+    const label = (text: string) => within(screen.getByRole('link', { name: /Book A Textbook/ })).getByText(text)
+    await user.selectOptions(screen.getByRole('combobox'), 'es')
+    expect(label('Libro del estudiante')).toBeInTheDocument()
+    await user.selectOptions(screen.getByRole('combobox'), 'fr')
+    expect(label("Livre de l'élève")).toBeInTheDocument()
   })
 })
 
