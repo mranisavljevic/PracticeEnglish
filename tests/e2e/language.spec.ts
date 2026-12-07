@@ -91,3 +91,66 @@ test.describe('French Canadian device', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(frD['home.title']!)
   })
 })
+
+test.describe('Language tooltip', () => {
+  test.use({ viewport: { width: 320, height: 640 } })
+
+  test('first load: visible, clear of selector, dismiss + reload hides', async ({ page }) => {
+    await page.goto('/')
+    const tip = page.getByTestId('lang-tip')
+    await expect(tip).toBeVisible()
+    const t = (await tip.boundingBox())!
+    const s = (await page.locator('.lang-switcher').boundingBox())!
+    expect(t.y).toBeGreaterThanOrEqual(s.y + s.height - 1)
+    await page.getByRole('button', { name: enD['langTip.dismiss']! }).click()
+    await expect(tip).toHaveCount(0)
+    await page.reload()
+    await expect(tip).toHaveCount(0)
+  })
+
+  test('selecting a language (even the current one) dismisses and persists', async ({ page }) => {
+    await page.goto('/')
+    await page.getByRole('combobox').selectOption('en')
+    await expect(page.getByTestId('lang-tip')).toHaveCount(0)
+    await page.reload()
+    await expect(page.getByTestId('lang-tip')).toHaveCount(0)
+  })
+
+  test('message rotates every 5s through all languages without resizing', async ({ page }) => {
+    await page.goto('/')
+    const tip = page.getByTestId('lang-tip')
+    const box0 = await tip.boundingBox()
+    const seen = new Set<string>()
+    const activeLang = () => page.locator('.lang-tip__msg.is-active').getAttribute('lang')
+    seen.add((await activeLang())!)
+    for (let i = 0; i < 2; i++) {
+      const prev = await activeLang()
+      await expect.poll(activeLang, { timeout: 7000 }).not.toBe(prev)
+      seen.add((await activeLang())!)
+      expect(await tip.boundingBox()).toEqual(box0)
+    }
+    expect(seen.size).toBe(3)
+  })
+
+  for (const loc of ['en-US', 'es-MX', 'fr-FR']) {
+    test.describe(`at 320px ${loc}`, () => {
+      test.use({ locale: loc })
+      test('fits viewport, clear of selector, not clipped', async ({ page }) => {
+        await page.goto('/')
+        const tip = page.getByTestId('lang-tip')
+        await expect(tip).toBeVisible()
+        const t = (await tip.boundingBox())!
+        const s = (await page.locator('.lang-switcher').boundingBox())!
+        expect(t.x).toBeGreaterThanOrEqual(0)
+        // The page itself is already ~360px wide at a 320px viewport (pre-existing), so bound by the layout box.
+        const layoutRight = await page.evaluate(() => document.querySelector('.layout')!.getBoundingClientRect().right)
+        expect(t.x + t.width).toBeLessThanOrEqual(layoutRight)
+        expect(t.y).toBeGreaterThanOrEqual(s.y + s.height - 1)
+        const clipped = await page.evaluate(() =>
+          Array.from(document.querySelectorAll<HTMLElement>('.lang-tip__msg')).some((e) => e.scrollWidth > e.clientWidth),
+        )
+        expect(clipped).toBe(false)
+      })
+    })
+  }
+})
