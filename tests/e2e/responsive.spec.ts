@@ -87,3 +87,29 @@ test('player buttons are at least 44px tall', async ({ page }) => {
     expect(box!.height).toBeGreaterThanOrEqual(44)
   }
 })
+
+for (const [locale, label] of [
+  ['en-US', 'Student Book'],
+  ['es-MX', 'Libro del estudiante'],
+  ['fr-FR', "Livre de l'élève"],
+] as const) {
+  test.describe(`${locale} student book label at 360px`, () => {
+    test.use({ locale })
+    test('fits inside its tile', async ({ page }) => {
+      await page.setViewportSize({ width: 360, height: 740 })
+      await page.goto('/')
+      const badges = page.locator('.badge').getByText(label, { exact: true })
+      await expect(badges.first()).toBeVisible()
+      for (const badge of await badges.all()) {
+        const box = (await badge.boundingBox())!
+        const card = await badge.evaluate((el) => el.closest('.card')!.getBoundingClientRect().toJSON())
+        expect(box.x).toBeGreaterThanOrEqual(Math.max(card.x, 0))
+        expect(box.x + box.width).toBeLessThanOrEqual(Math.min(card.x + card.width, 360))
+        expect(box.y).toBeGreaterThanOrEqual(card.y)
+        expect(box.y + box.height).toBeLessThanOrEqual(card.y + card.height)
+      }
+      const fits = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)
+      expect(fits).toBe(true)
+    })
+  })
+}

@@ -13,22 +13,18 @@ export function Book() {
   if (!book) {
     const soon = getComingSoon(bookId)
     if (!soon) return <NotFound />
-    const soonTranslated = lang !== 'en' ? soon.titleTranslations?.[lang] : undefined
     return (
       <>
         <Breadcrumb backTo="/" trail={[]} />
         <h1 tabIndex={-1}>{soon.title}</h1>
-        {soonTranslated && <p className="secondary">{soonTranslated}</p>}
         <p>{t('book.unavailable')}</p>
       </>
     )
   }
-  const translated = lang !== 'en' ? book.titleTranslations?.[lang] : undefined
   return (
     <>
       <Breadcrumb backTo="/" trail={[]} />
       <h1 tabIndex={-1}>{book.title}</h1>
-      {translated && <p className="secondary">{translated}</p>}
       <ScanButton bookId={book.id} />
       <h2>{t('book.units')}</h2>
       {book.units.length === 0 ? (

@@ -51,12 +51,13 @@ describe('Coming-soon tiles on Home', () => {
     expect(router.state.location.pathname).toBe('/')
   })
 
-  it('shows Próximamente and the Spanish title in Spanish', async () => {
+  it('shows Próximamente and only the English title in Spanish', async () => {
     const user = userEvent.setup()
     render()
     await user.selectOptions(screen.getByRole('combobox'), 'es')
     expect(screen.getAllByText('Próximamente')).toHaveLength(2)
-    expect(screen.getByText('English in Action 1: Libro del estudiante')).toBeInTheDocument()
+    expect(screen.getByText('English in Action 1: Student Book')).toBeInTheDocument()
+    expect(screen.queryByText('English in Action 1: Libro del estudiante')).not.toBeInTheDocument()
   })
 })
 
@@ -75,6 +76,8 @@ describe('Placeholder book URL', () => {
     render('/b/level-1-student-book')
     await user.selectOptions(screen.getByRole('combobox'), 'es')
     expect(screen.getByText('Este libro aún no está disponible. Vuelve pronto.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('English in Action 1: Student Book')
+    expect(screen.queryByText('English in Action 1: Libro del estudiante')).not.toBeInTheDocument()
   })
 
   it('deeper placeholder URLs fall through to NotFound', () => {
