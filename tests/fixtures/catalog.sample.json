@@ -84,6 +84,34 @@
       ]
     },
     {
+      "id": "level-1-workbook",
+      "levelId": "level-1",
+      "type": "workbook",
+      "title": "English in Action 1: Workbook",
+      "titleTranslations": {
+        "es": "English in Action 1: Cuaderno de ejercicios"
+      },
+      "units": [
+        {
+          "id": "unit-0",
+          "number": "0",
+          "title": "Welcome Unit",
+          "tracks": [
+            {
+              "id": "track-2",
+              "label": "2",
+              "file": "sample/track-2.mp3"
+            },
+            {
+              "id": "track-3",
+              "label": "3",
+              "file": "sample/track-1.mp3"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "sample-level-2",
       "levelId": "level-2",
       "type": "textbook",
