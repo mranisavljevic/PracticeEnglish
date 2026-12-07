@@ -5,7 +5,7 @@ import { buildCatalog } from './catalog-generate'
 import { validateCatalog } from './catalog-rules'
 
 // Tracks deliberately left out of the site (e.g. a spoken title/credits page), keyed `level/book`.
-const OMITTED: Record<string, number[]> = { '2/sb': [1], '2/wb': [1], '3/sb': [1], '4/sb': [1] }
+const OMITTED: Record<string, number[]> = { '1/wb': [1], '2/sb': [1], '2/wb': [1], '3/sb': [1], '4/sb': [1] }
 
 const catalog = buildCatalog({
   unitsMd: readFileSync('docs/UNITS-DRAFT.md', 'utf8'),

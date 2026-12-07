@@ -2,7 +2,7 @@
 
 ## 1. Fill in the unit track ranges (T067b)
 
-Live now: Level 2 (Student Book, Workbook), **Level 3 Student Book** (14 units, tracks 2–75; track 1 omitted as a title read) and **Level 4 Student Book** (13 units; track 1 omitted as a title read). The other four books (Level 1 SB/WB, Level 3 WB, Level 4 WB) show as greyed "Coming soon" tiles. A book is live only when its range column in `docs/UNITS-DRAFT.md` is filled.
+Live now: Level 2 (Student Book, Workbook), **Level 3 Student Book** (14 units, tracks 2–75; track 1 omitted as a title read), **Level 4 Student Book** (13 units; track 1 omitted as a title read) and **Level 1 Workbook** (Welcome Unit and Units 1–13, tracks 2–56; track 1 omitted as a title read). The other three books (Level 1 SB, Level 3 WB, Level 4 WB) show as greyed "Coming soon" tiles. A book is live only when its range column in `docs/UNITS-DRAFT.md` is filled.
 
 **Releasing a book** (US3 of `specs/006-vol4-and-coming-soon`):
 1. Fill that book's "SB tracks" or "WB tracks" column in `docs/UNITS-DRAFT.md` (ranges like `1-8, 10`).

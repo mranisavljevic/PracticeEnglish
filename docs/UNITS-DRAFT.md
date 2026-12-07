@@ -13,20 +13,20 @@ Assumptions to confirm:
 
 | Unit | Title | SB page | SB tracks (SB1) | WB tracks (WB1) |
 |---|---|---|---|---|
-| 0 (Welcome) | Welcome Unit | 2 | | |
-| 1 | The Classroom | 17 | | |
-| 2 | The Family | 33 | | |
-| 3 | At Home | 49 | | |
-| 4 | What Are You Doing? | 65 | | |
-| 5 | My City | 81 | | |
-| 6 | Downtown | 97 | | |
-| 7 | Clothing | 113 | | |
-| 8 | Transportation | 129 | | |
-| 9 | Daily Life | 145 | | |
-| 10 | Food | 161 | | |
-| 11 | Jobs | 177 | | |
-| 12 | Health | 195 | | |
-| 13 | Weekend Plans | 211 | | |
+| 0 (Welcome) | Welcome Unit | 2 | | 2-5 |
+| 1 | The Classroom | 17 | | 6-9 |
+| 2 | The Family | 33 | | 10-13 |
+| 3 | At Home | 49 | | 14-17 |
+| 4 | What Are You Doing? | 65 | | 18-22 |
+| 5 | My City | 81 | | 23-26 |
+| 6 | Downtown | 97 | | 27-29 |
+| 7 | Clothing | 113 | | 30-34 |
+| 8 | Transportation | 129 | | 35-38 |
+| 9 | Daily Life | 145 | | 39-40 |
+| 10 | Food | 161 | | 41-44 |
+| 11 | Jobs | 177 | | 45-48 |
+| 12 | Health | 195 | | 49-52 |
+| 13 | Weekend Plans | 211 | | 53-56 |
 
 ## Level 2
 
